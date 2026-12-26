@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="img-src 'none'">
+<title>Gallery caption regression test</title>
+<output>FAIL: test did not finish</output>
+<div id="story_table"></div>
+<script src="../js/translator.js"></script>
+<script>
+  // Render a story without loading remote images or using saved translations.
+  var json = [{
+    i: "0000", t: 'The "first" story', a: "b|Author|Artist",
+    s: [{"02": 'She said, "Come back!"<br>They stopped.'}, {"03": "The end."}]
+  }];
+  var baguetteBox = {run: function () {}};
+  function check_lang() {}
+  function get_storage() {}
+  ["messages", "translator", "translator_div", "idx", "serial", "nav_buttons",
+   "next", "prev", "translate_button", "number_of_sections", "rev_btn",
+   "review_sub", "tr_title"].forEach(function (id) {
+    document.body.appendChild(document.createElement("div")).id = id;
+  });
+
+  translate_story(0);
+  var links = document.querySelectorAll(".gallery a");
+  var expected = [json[0].t, json[0].s[0]["02"], json[0].s[1]["03"]];
+  var result = document.querySelector("output");
+  result.textContent = links.length === expected.length && expected.every(function (text, i) {
+    return links[i].getAttribute("data-caption") === text;
+  }) ? "PASS" : "FAIL: gallery captions differ from story text";
+</script>

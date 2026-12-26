@@ -1,3 +1,7 @@
+function captionAttribute(text) {
+  return text.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+}
+
 function translate_story(nav) {
   var story_table = document.getElementById("story_table");
   var messages = document.getElementById("messages");
@@ -23,7 +27,7 @@ function translate_story(nav) {
   sections = json[n].s;
   img_index = 0 + sections.length + 6;
 
-  first_img = '<a href="https://raw.githubusercontent.com/global-asp/asp-imagebank/master/medium/' + idx + '/01.jpg" data-caption="' + title + '" tabindex="' + img_index + '"><img class="thumbnail" src="https://raw.githubusercontent.com/global-asp/asp-imagebank/master/medium/' + idx + '/01.jpg" alt="image 01"></a>'
+  first_img = '<a href="https://raw.githubusercontent.com/global-asp/asp-imagebank/master/medium/' + idx + '/01.jpg" data-caption="' + captionAttribute(title) + '" tabindex="' + img_index + '"><img class="thumbnail" src="https://raw.githubusercontent.com/global-asp/asp-imagebank/master/medium/' + idx + '/01.jpg" alt="image 01"></a>'
   content_div = "      <div class=\"gallery\"><table id=\"content_table\">\n        <tr><th style='width:5%'></th><th style='width:30%'>original asp story</th><th style='width:65%'>your translation</th></tr><tr>\n          <td>" + first_img + "</td>\n          <td id=\"title\"><h3>" + title + "</h3></td>\n          <td id=\"story_tgt_title\"><input type=\"text\" id=\"title_text\" tabindex=\"3\" /></td></tr><tr>\n";
 
   messages.innerHTML = "Now translating story #" + idx + " - <i>" + title + "</i> into: <span class=\"editable\" contenteditable=\"true\" id=\"language\" placeholder=\"Target language\" tabindex=\"1\"></span>";
@@ -53,7 +57,7 @@ function translate_story(nav) {
     if (page_number < 10) {
       page_number = "0" + page_number;
     }
-    lightbox_img = '<a href="https://raw.githubusercontent.com/global-asp/asp-imagebank/master/medium/' + idx + '/' + page_number + '.jpg" data-caption="' + json[n].s[i][page_number] + '" tabindex="' + img_index + '"><img class="thumbnail" src="https://raw.githubusercontent.com/global-asp/asp-imagebank/master/medium/' + idx + '/' + page_number + '.jpg" alt="image ' + page_number + '"></a>'
+    lightbox_img = '<a href="https://raw.githubusercontent.com/global-asp/asp-imagebank/master/medium/' + idx + '/' + page_number + '.jpg" data-caption="' + captionAttribute(json[n].s[i][page_number]) + '" tabindex="' + img_index + '"><img class="thumbnail" src="https://raw.githubusercontent.com/global-asp/asp-imagebank/master/medium/' + idx + '/' + page_number + '.jpg" alt="image ' + page_number + '"></a>'
     content_div = content_div + "          <td>" + lightbox_img + "</td>\n          <td id=\"story_src_" + i + "\">" + json[n].s[i][page_number] + "</td>\n          <td><textarea id=\"story_tgt_" + i + "\" tabindex=\"" + tab_index + "\"></textarea></td>        </tr>"
   }
 
